@@ -712,9 +712,9 @@ async def game_loop():
     global _last_finger_pos, _last_finger_time
     global _last_menu_tap_pos, _last_menu_tap_time
 
-    if music_enabled: start_music()
+ if music_enabled: start_music()
     
-    while running:
+ while running:
         if music_enabled and not game_over: start_music()
         dt = min(clock.tick(FPS), 50)
         if not paused: timer += dt
@@ -726,7 +726,7 @@ async def game_loop():
             if blast["life"] <= 0: explosions.remove(blast)
         current_move_delay = max(78, MOVE_DELAY - (score // 50) * 8)
 
-        for event in pygame.event.get():
+for event in pygame.event.get():
             if event.type == pygame.QUIT: running = False
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_ESCAPE:
@@ -755,7 +755,7 @@ async def game_loop():
                 if menu_active: handle_menu_click(pos)
                 else: handle_touch(pos)
 
-        if not menu_active and not game_over and not paused and timer >= current_move_delay:
+ if not menu_active and not game_over and not paused and timer >= current_move_delay:
             timer -= current_move_delay; previous_snake = snake.copy()
             head = (snake[0][0] + direction[0], snake[0][1] + direction[1])
             eating = head == food
@@ -779,17 +779,17 @@ async def game_loop():
                     if food is None:
                         game_over = True; play_effect(sound_over); stop_music()
 
-        if menu_active: draw_menu()
+  if menu_active: draw_menu()
         else:
             screen.blit(background, (0, 0)); draw_ambient(now); draw_hud(); draw_obstacles()
             draw_apple(food, now); draw_bombs(now); draw_explosions(); draw_snake(); draw_controls()
         if not menu_active and paused and not game_over: draw_pause()
         if not menu_active and game_over: draw_game_over()
 
-        pygame.display.flip()
+  pygame.display.flip()
         await asyncio.sleep(0)  # این خط برای وب حیاتی است
 
-    stop_music()
+stop_music()
     pygame.quit()
 
 asyncio.run(game_loop())
